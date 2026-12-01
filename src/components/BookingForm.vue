@@ -79,7 +79,7 @@ const handleBooking = async () => {
     })
     mostrarNotificacao('Reserva confirmada com sucesso!', 'sucesso')
   } catch (error) {
-    mostrarNotificacao('Erro ao realizar reserva. Verifique as datas.', 'erro')
+    mostrarNotificacao('Essa data já está reservada', 'aviso')
   }
 }
 
