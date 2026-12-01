@@ -63,7 +63,8 @@ defineEmits(['fechar'])
 }
 
 .toast--aviso {
-  background-color: #d97706;
+  background-color: #ecbf2c;
+  color: black;
 }
 
 .toast-fechar {

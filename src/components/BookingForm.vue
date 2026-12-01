@@ -4,6 +4,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { DatePicker as VDatePicker } from 'v-calendar'
 import 'v-calendar/style.css'
 import { useAuthStore } from '@/stores/auth'
+import { NotificationComponent } from '.'
 import api from '@/api/axios'
 
 const route = useRoute()
@@ -66,7 +67,7 @@ const handleBooking = async () => {
   }
 
   if (!dateRange.value.start || !dateRange.value.end) {
-    alert('Por favor, selecione as datas de check-in e checkout.')
+    mostrarNotificacao('Por favor, selecione as datas de check-in e checkout.', 'aviso')
     return
   }
 
@@ -76,10 +77,37 @@ const handleBooking = async () => {
       data_inicio: formatToISO(dateRange.value.start),
       data_fim: formatToISO(dateRange.value.end),
     })
-    alert('Reserva confirmada com sucesso!')
+    mostrarNotificacao('Reserva confirmada com sucesso!', 'sucesso')
   } catch (error) {
-    alert('Erro ao realizar reserva. Verifique as datas.')
+    mostrarNotificacao('Erro ao realizar reserva. Verifique as datas.', 'erro')
   }
+}
+
+const estadoNotificacao = ref({
+  visivel: false,
+  mensagem: '',
+  tipo: 'sucesso'
+})
+
+let timeoutId = null
+
+function mostrarNotificacao(mensagem, tipo = 'sucesso') {
+  if (timeoutId) clearTimeout(timeoutId)
+
+  estadoNotificacao.value = {
+    visivel: true,
+    mensagem,
+    tipo
+  }
+
+  timeoutId = setTimeout(() => {
+    fecharNotificacao()
+  }, 3000)
+}
+
+function fecharNotificacao() {
+  if (timeoutId) clearTimeout(timeoutId)
+  estadoNotificacao.value.visivel = false
 }
 </script>
 
@@ -131,6 +159,12 @@ const handleBooking = async () => {
       </button>
       <p v-if="total > 0" class="disclaimer">Você ainda não será cobrado</p>
     </div>
+    <NotificationComponent
+      :visivel="estadoNotificacao.visivel"
+      :mensagem="estadoNotificacao.mensagem"
+      :tipo="estadoNotificacao.tipo"
+      @fechar="fecharNotificacao"
+    />
   </form>
 </template>
 
