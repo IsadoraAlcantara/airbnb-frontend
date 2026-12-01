@@ -52,6 +52,7 @@ const handleLogin = async () => {
             :class="showPassword ? 'mdi mdi-eye-outline' : 'mdi mdi-eye-off-outline'"
           ></i>
         </p>
+        <p class="error-message">{{ errorMessage }}</p>
         <button type="submit">Entrar</button> 
         <p>Não possui uma conta? <router-link to="/sign-up">Cadatre-se</router-link></p>
       </form>
@@ -60,6 +61,14 @@ const handleLogin = async () => {
   </main>
 </template>
 <style scoped>
+.error-message {
+  color: red;  
+  font-size: 13px;
+  position: relative;
+  text-align: left;
+}
+
+
 main {
   display: grid;
   grid-template-columns: 1fr 1fr;

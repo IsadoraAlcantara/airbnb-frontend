@@ -1,11 +1,12 @@
 <script setup>
-import { ref, watch } from 'vue'
-import { useRouter } from 'vue-router'
+import { ref, watch, computed } from 'vue'
+import { useRouter, useRoute } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
 import { SearchComponent } from '@/components'
 
 const authStore = useAuthStore()
 const router = useRouter()
+const route = useRoute()
 
 const showDropdownAuth = ref(false)
 const modalAuth = ref(null)
@@ -26,7 +27,18 @@ watch(showDropdownAuth, (newValue) => {
   }
 })
 
+const hostingRoutes = ['admin-hosting', 'structure', 'new-hosting-form']
+
+const isHostingMode = computed(() => {
+  return hostingRoutes.includes(route.name)
+})
+
 const changeService = () => {
+  if (isHostingMode.value) {
+    router.push({ name: 'home' }) // substitua 'home' pelo nome da sua rota principal de viagens
+    return
+  }
+
   if (!authStore.isAuthenticated) {
     router.push({
       name: 'login',
@@ -58,7 +70,7 @@ const changeService = () => {
     </router-link>
     <SearchComponent class="search-bar" />
     <div class="dropdown-auth-container">
-      <button class="type-service" @click="changeService">Vou hospedar</button>
+      <button class="type-service" @click="changeService">{{ isHostingMode ? 'Vou viajar' : 'Vou hospedar' }}</button>
       <button @click="showDropdownAuth = !showDropdownAuth" ref="modalAuth">
         <i class="mdi mdi-account-outline"></i>
       </button>
