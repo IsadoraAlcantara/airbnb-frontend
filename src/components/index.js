@@ -5,6 +5,7 @@ import CardPrivacyTypeComponent from './NewHostingForm/CardPrivacyTypeComponent.
 import SearchComponent from './SearchComponent.vue'
 import CounterComponent from './CounterComponent.vue'
 import BookingForm from './BookingForm.vue'
+import NotificationComponent from './NotificationComponent.vue'
 
 export {
   CardHostingComponent,
@@ -14,4 +15,5 @@ export {
   SearchComponent,
   CounterComponent,
   BookingForm,
+  NotificationComponent
 }
